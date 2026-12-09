@@ -3,7 +3,6 @@
 They run the three sample companies from the README through the same code
 path the Streamlit app uses and check the documented model outputs.
 """
-import os
 import sys
 from pathlib import Path
 
@@ -12,7 +11,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "frontend"))
-os.chdir(ROOT)  # the pipeline loads model and scalers by relative path
 
 import application_pipeline as ap  # noqa: E402
 
@@ -46,3 +44,15 @@ def test_feature_pipeline_shape():
     s = ap.scale(scaled, s)
     seq = ap.build_sequence(s)
     assert seq.shape == (1, 6, 64)
+
+
+def test_runs_from_any_working_directory(tmp_path, monkeypatch):
+    # Streamlit Community Cloud and Docker do not guarantee the repo root as cwd.
+    monkeypatch.chdir(tmp_path)
+    score = float(ap.compute_score(ap.hp_gru, load_sample("healthy_C_1.csv"))[0][0])
+    assert score == pytest.approx(0.029, abs=0.005)
+
+
+def test_model_is_loaded_once():
+    _, loss, _ = ap.get_configs(ap.hp_gru)
+    assert ap.build_gru_model(loss) is ap.build_gru_model(loss)

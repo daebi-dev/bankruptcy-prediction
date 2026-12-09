@@ -1,8 +1,22 @@
+from functools import lru_cache
+from pathlib import Path
+
 import joblib as jl
 import tensorflow as tf
 import numpy as np
 from bfl import BinaryFocalLoss
 from featfactory import FeatureEngineer
+
+# Model files live next to this module, so the app works from any working directory
+# (local, Docker, Streamlit Community Cloud).
+MODEL_DIR = Path(__file__).resolve().parent
+MODEL_PATH = MODEL_DIR / "GRU_model.h5"
+SCALERS_PATH = MODEL_DIR / "GRU_scalers.pkl"
+
+
+@lru_cache(maxsize=1)
+def load_scalers():
+    return jl.load(SCALERS_PATH)
 
 # Generiert Features die für die Erstellung der Featur-Presets benötigt werden.
 def fill_data(s):
@@ -22,7 +36,7 @@ def build_features(features, s):
 # Skaliert die Features basierend auf dem Scaler der Trainingsdaten.
 def scale(scaled, s):
     if scaled['scaled']:
-        scalers = jl.load('frontend/GRU_scalers.pkl')
+        scalers = load_scalers()
         s_scaled = s.copy()
         # Scalers are keyed by feature position (0..63), in the order the model expects
         cols = [c for c in s.columns if c != 'year']
@@ -41,11 +55,14 @@ def build_sequence(s, year_col='year'):
     return features[np.newaxis, :, :]
 
 # Konfiguriert die Loss-Funktion und lädt das Model.
+# Das Modell wird nur einmal pro Prozess geladen und danach wiederverwendet.
+@lru_cache(maxsize=4)
+def _load_gru_model(gamma, alpha):
+    return tf.keras.models.load_model(MODEL_PATH, custom_objects={'BinaryFocalLoss': BinaryFocalLoss(gamma=gamma, alpha=alpha)})
+
+
 def build_gru_model(loss):
-    gamma = loss['gamma']
-    alpha = loss['alpha']
-    model = tf.keras.models.load_model(f"frontend/GRU_model.h5", custom_objects={'BinaryFocalLoss': BinaryFocalLoss(gamma=gamma, alpha=alpha)})
-    return model
+    return _load_gru_model(loss['gamma'], loss['alpha'])
 
 # Führt die Vorhersage anhand des Modells aus.
 def predict(model, s):
