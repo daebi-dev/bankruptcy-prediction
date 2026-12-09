@@ -210,3 +210,7 @@ Knowing where a model breaks matters as much as its score.
 US company bankruptcy dataset by Lombardo et al., licensed [CC BY 4.0](https://github.com/sowide/bankruptcy_dataset), accessed via [Kaggle](https://www.kaggle.com/datasets/utkarshx27/american-companies-bankruptcy-prediction-dataset). `datasets/american_bankruptcy.csv` is the unmodified dataset; the three sample files are excerpts without the columns X4, X13 and X16.
 
 > Lombardo, G., Pellegrino, M., Adosoglou, G., Cagnoni, S., Pardalos, P. M., & Poggi, A. (2022). Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks. *Future Internet, 14*(8), 244. https://doi.org/10.3390/fi14080244
+
+## License
+
+Code and trained model: [MIT](LICENSE), © the project team. The dataset keeps its own CC BY 4.0 license (see above).
