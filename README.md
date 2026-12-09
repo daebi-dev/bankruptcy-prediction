@@ -213,4 +213,4 @@ US company bankruptcy dataset by Lombardo et al., licensed [CC BY 4.0](https://g
 
 ## License
 
-Code and trained model: [MIT](LICENSE), © the project team. The dataset keeps its own CC BY 4.0 license (see above).
+Code and trained model: [MIT](LICENSE), © the project team. The dataset in `datasets/` is not covered by it and keeps its own CC BY 4.0 license (see [Data](#data)).
