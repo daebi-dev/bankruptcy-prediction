@@ -118,7 +118,7 @@ pip install -r requirements.txt
 streamlit run frontend/bankruptcy_app.py
 ```
 
-Run the command from the repository root, because the model and scaler are loaded by relative path.
+The model and scalers are loaded relative to the code, so the app starts from any working directory.
 
 **With Docker** (no local Python setup needed):
 
@@ -136,6 +136,10 @@ Then open http://localhost:8501. The user interface is in German. Then upload on
 | `bankrupt_C_661.csv` | failed | 2.3 %, missed ❌ |
 
 The third one is kept on purpose: the model does not catch every failure. These companies may have been part of the training data, so they demonstrate usage, not performance.
+
+### Deploy to Streamlit Community Cloud
+
+The repository is ready to deploy as is: on [share.streamlit.io](https://share.streamlit.io) choose **Create app**, select this repository and branch `main`, set the main file path to `frontend/bankruptcy_app.py` and pick Python 3.12 under *Advanced settings*. Dependencies come from `requirements.txt`; no secrets are needed.
 
 ### Tests
 
