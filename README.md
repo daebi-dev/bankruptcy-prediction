@@ -7,6 +7,8 @@ This project turns raw balance-sheet and income-statement figures into a risk sc
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras%203-FF6F00?logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/daebi-dev/bankruptcy-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/daebi-dev/bankruptcy-prediction/actions/workflows/ci.yml)
 
 > University team project for a Machine Learning course.
 
@@ -116,7 +118,16 @@ pip install -r requirements.txt
 streamlit run frontend/bankruptcy_app.py
 ```
 
-Run the command from the repository root, because the model and scaler are loaded by relative path. The user interface is in German. Then upload one of the sample companies:
+Run the command from the repository root, because the model and scaler are loaded by relative path.
+
+**With Docker** (no local Python setup needed):
+
+```bash
+docker build -t bankruptcy-prediction .
+docker run -p 8501:8501 bankruptcy-prediction
+```
+
+Then open http://localhost:8501. The user interface is in German. Then upload one of the sample companies:
 
 | File in `datasets/` | Actual outcome | Model output |
 |---|---|---|
@@ -125,6 +136,15 @@ Run the command from the repository root, because the model and scaler are loade
 | `bankrupt_C_661.csv` | failed | 2.3 %, missed ❌ |
 
 The third one is kept on purpose: the model does not catch every failure. These companies may have been part of the training data, so they demonstrate usage, not performance.
+
+### Tests
+
+```bash
+pip install pytest
+pytest -q tests
+```
+
+The tests run the three sample companies through the same inference path as the app and check the documented scores, plus the shape of the model input (6 years × 64 features). GitHub Actions runs them on every push, then builds the Docker image and checks that the app answers on its health endpoint.
 
 ### Input format
 
@@ -153,8 +173,11 @@ X4, X13 and X16 are not needed as input; the pipeline derives them.
 │   ├── bfl.py                   # custom binary focal loss
 │   ├── GRU_model.h5             # trained model
 │   └── GRU_scalers.pkl          # fitted scalers
+├── tests/                       # pytest smoke tests for the inference pipeline
 ├── datasets/                    # full dataset and three sample companies
-└── docs/                        # figures used in this README
+├── docs/                        # figures used in this README
+├── Dockerfile                   # container image for the Streamlit app
+└── .github/workflows/ci.yml     # tests, Docker build and health check
 ```
 
 This repository contains the **inference application and the trained model**. The training and tuning code is not included; the figures above come from the project report.
