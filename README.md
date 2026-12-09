@@ -6,11 +6,13 @@ This project turns raw balance-sheet and income-statement figures into a risk sc
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras%203-FF6F00?logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.5.2-F7931E?logo=scikitlearn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+[![Streamlit](https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://daebi-bankruptcy-prediction.streamlit.app)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 [![CI](https://github.com/daebi-dev/bankruptcy-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/daebi-dev/bankruptcy-prediction/actions/workflows/ci.yml)
 
 > University team project for a Machine Learning course.
+
+**▶️ [Try the live demo](https://daebi-bankruptcy-prediction.streamlit.app)**, upload one of the sample files from `datasets/` (see [Quickstart](#quickstart)). The app may take a minute to wake up.
 
 ![Screenshot of the German-language Streamlit app with CSV upload and manual input](docs/app_screenshot.png)
 
@@ -139,7 +141,7 @@ The third one is kept on purpose: the model does not catch every failure. These 
 
 ### Deploy to Streamlit Community Cloud
 
-The repository is ready to deploy as is: on [share.streamlit.io](https://share.streamlit.io) choose **Create app**, select this repository and branch `main`, set the main file path to `frontend/bankruptcy_app.py` and pick Python 3.12 under *Advanced settings*. Dependencies come from `requirements.txt`; no secrets are needed.
+The repository is ready to deploy as is: on [share.streamlit.io](https://share.streamlit.io) choose **Create app**, select this repository and branch `main`, set the main file path to `frontend/bankruptcy_app.py` and pick Python 3.12 under *Advanced settings* (TensorFlow 2.18 has no wheels for newer Python versions). Dependencies come from `requirements.txt`; no secrets are needed.
 
 ### Tests
 
